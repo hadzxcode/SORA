@@ -165,9 +165,11 @@ SORA/
 - Data APBD pada beranda adalah data contoh (dapat diubah melalui dashboard admin bila tabel tersedia).
 - Dokumen PDF yang dihasilkan adalah contoh/simulasi, bukan dokumen resmi.
 
-## Kontributor
+## Tim Pembuat
 
-- **Jihad Al Qudsi** — [@hadzxcode](https://github.com/hadzxcode)
+- **Jihad Al Qudsi** — Programmer ([@hadzxcode](https://github.com/hadzxcode))
+- **Ali Akbar Jendral Nusantara** — UI/UX
+- **Razzan Ichlasul Amal** — Project Manager
 
 ## Lisensi
 
