@@ -1,0 +1,39 @@
+﻿# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Local config with credentials/keys
+config/koneksi.php
+config/midtrans.local.php
+sora_backend_api_key.txt
+*.key
+*.pem
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+
+# Dependencies / caches
+vendor/
+node_modules/
+cache/
+tmp/
+
+# User uploads (keep folder structure)
+uploads/berkas/*
+!uploads/berkas/.gitkeep
+
+# Generated documents/output (optional local artifacts)
+Dokumen_output/*
+!Dokumen_output/.gitkeep
+dokumen_hasil/*
+!dokumen_hasil/.gitkeep
+
+# Local temp
+*.tmp
+*.bak

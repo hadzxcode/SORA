@@ -1,0 +1,448 @@
+/* Halaman Masuk dan Daftar. Aturan menulis sama dengan style.css */
+
+/* =====================================================
+   1. LATAR DAN KARTU
+   ===================================================== */
+
+.halaman-auth {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 32px 16px;
+    background: #eaf4ff;
+}
+
+.auth-kartu {
+    position: relative;
+    display: flex;
+    width: 100%;
+    max-width: 980px;
+    min-height: 620px;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 20px 48px rgba(16, 24, 40, .16);
+    animation: naik .6s both;
+}
+
+.auth-kartu.daftar {
+    max-width: 1080px;
+}
+
+/* =====================================================
+   2. SISI SAMBUTAN (BIRU)
+   ===================================================== */
+
+.auth-sambutan {
+    display: flex;
+    flex: 0 0 44%;
+    align-items: center;
+    padding: 48px;
+    color: #fff;
+}
+
+/* bulatan hiasan menumpuk, jadi memakai absolute */
+.auth-sambutan::before,
+.auth-sambutan::after,
+.auth-kartu::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--biru), var(--biru-tua));
+}
+
+/* lengkungan besar di belakang teks */
+.auth-sambutan::before {
+    top: -260px;
+    left: -340px;
+    width: 830px;
+    height: 830px;
+}
+
+/* bulatan kecil di bawah */
+.auth-sambutan::after {
+    bottom: -90px;
+    left: 150px;
+    width: 240px;
+    height: 240px;
+    box-shadow: 0 16px 36px rgba(7, 136, 255, .3);
+}
+
+/* bulatan di pojok kanan bawah */
+.auth-kartu::after {
+    right: -80px;
+    bottom: -90px;
+    width: 170px;
+    height: 170px;
+}
+
+.sambutan-teks {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 320px;
+    margin-bottom: 80px;
+}
+
+.sambutan-teks h1 {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    line-height: 42px;
+}
+
+.sambutan-teks strong {
+    font-size: 15px;
+}
+
+.sambutan-teks p {
+    font-size: 14px;
+    line-height: 24px;
+    opacity: .85;
+}
+
+/* =====================================================
+   3. SISI FORM
+   ===================================================== */
+
+.auth-isian {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+    min-width: 0;
+    padding: 40px 64px;
+}
+
+.auth-kembali {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 0 16px 0 12px;
+    border: 1px solid rgba(255, 255, 255, .45);
+    border-radius: 999px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    transition: border-color .2s, background .2s, color .2s;
+}
+
+.auth-kembali svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform .2s;
+}
+
+.auth-kembali:hover,
+.auth-kembali:focus-visible {
+    background: #fff;
+    color: var(--biru-tua);
+}
+
+.auth-kembali:hover svg {
+    transform: translateX(-3px);
+}
+
+.auth-logo {
+    align-self: flex-start;
+}
+
+.auth-logo img {
+    width: 130px;
+}
+
+.auth-isian h2 {
+    color: var(--gelap);
+    font-size: 30px;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.baris {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.baris .kolom {
+    flex: 1 1 200px;
+}
+
+.kolom {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.kolom label {
+    color: var(--gelap);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.kolom small {
+    color: #707a8a;
+    font-size: 12px;
+}
+
+.masukan {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 46px;
+    padding: 0 14px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: #f1f4f8;
+    color: var(--gelap);
+    transition: border-color .2s, box-shadow .2s, background .2s;
+}
+
+.masukan:focus-within {
+    border-color: var(--biru);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(7, 136, 255, .15);
+}
+
+.masukan .ikon {
+    width: 18px;
+    height: 18px;
+}
+
+.masukan input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    font: inherit;
+    font-size: 14px;
+}
+
+.lihat {
+    border: 0;
+    background: none;
+    color: var(--biru-tua);
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.reset {
+    align-self: flex-end;
+    color: var(--biru-tua);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.auth-tombol {
+    height: 48px;
+    margin-top: 4px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--biru);
+    color: #fff;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 700;
+    transition: background .2s, transform .2s;
+}
+
+.auth-tombol:hover {
+    background: var(--biru-tua);
+    transform: translateY(-2px);
+}
+
+.pesan:not(:empty) {
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: #fff3cd;
+    font-size: 13px;
+}
+
+/* Akun demo */
+.akun-demo p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    color: #707a8a;
+    font-size: 12px;
+}
+
+.akun-demo p::before,
+.akun-demo p::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #e4e9f0;
+}
+
+.akun-demo > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.akun-demo button {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 12px;
+    border: 1px solid #dfe6ef;
+    border-radius: 10px;
+    background: #fff;
+    color: #707a8a;
+    cursor: pointer;
+    font: inherit;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    text-align: left;
+    transition: border-color .2s, background .2s;
+}
+
+.akun-demo button:hover,
+.akun-demo button:focus-visible {
+    border-color: var(--biru);
+    background: #f3f9ff;
+}
+
+.akun-demo b {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 2px;
+    color: var(--gelap);
+    font-size: 13px;
+}
+
+.akun-demo .ikon {
+    width: 15px;
+    height: 15px;
+    color: var(--biru-tua);
+}
+
+.pindah {
+    color: #707a8a;
+    font-size: 13px;
+}
+
+.pindah a {
+    color: var(--biru-tua);
+    font-weight: 700;
+}
+
+/* =====================================================
+   4. LAYAR KECIL
+   ===================================================== */
+
+@media (max-width: 800px) {
+    .auth-kartu {
+        flex-direction: column;
+    }
+
+    .auth-sambutan {
+        position: relative;
+        flex: none;
+        overflow: hidden;
+        padding: 28px 24px;
+    }
+
+    .sambutan-teks {
+        margin-bottom: 0;
+    }
+
+    .auth-kartu::after,
+    .auth-sambutan::after {
+        display: none;
+    }
+
+    .auth-isian {
+        padding: 28px 24px;
+    }
+}
+
+/* versi ringkas untuk laptop/PC agar tidak perlu menggulir */
+@media (min-width: 801px) {
+    .halaman-auth { padding: 12px 16px; }
+    .auth-kartu, .auth-kartu.daftar { max-width: 960px; min-height: 560px; }
+    .auth-sambutan::before { top: -290px; width: 760px; height: 760px; }
+    .auth-sambutan::after { width: 180px; height: 180px; bottom: -80px; }
+    .sambutan-teks { max-width: 270px; margin-bottom: 60px; }
+    .auth-isian { gap: 10px; padding: 20px 48px; }
+    .auth-logo img { width: 100px; }
+    .auth-isian h2 { font-size: 24px; }
+    .auth-form { gap: 10px; }
+    .baris { gap: 10px; }
+    .baris .kolom { min-width: 0; }
+    .kolom { gap: 3px; }
+    .masukan { height: 38px; padding: 0 12px; }
+    .auth-tombol { height: 40px; margin-top: 2px; }
+}
+
+/* Penyempurnaan layar kecil (ponsel dan tablet) */
+.baris .kolom {
+    min-width: 0;
+}
+
+@media (max-width: 800px) {
+    .halaman-auth { align-items: flex-start; padding: 16px 12px; }
+    .auth-kartu, .auth-kartu.daftar { max-width: 520px; min-height: 0; }
+    .auth-sambutan { padding: 72px 24px 20px; }
+    .auth-kembali { top: 14px; left: 16px; }
+    .auth-sambutan::before { inset: 0; width: auto; height: auto; border-radius: 0; }
+    .sambutan-teks { gap: 4px; max-width: none; }
+    .sambutan-teks h1 { font-size: 22px; line-height: 30px; }
+    .sambutan-teks strong { font-size: 13px; }
+    .sambutan-teks p { display: none; }
+    .auth-isian { gap: 14px; padding: 20px 20px 24px; }
+    .auth-logo img { width: 110px; }
+    .auth-isian h2 { font-size: 24px; }
+    .baris .kolom { flex-basis: 100%; }
+    .masukan input { font-size: 16px; } /* di bawah 16px iPhone memperbesar layar saat diketik */
+    .lihat { min-width: 44px; min-height: 44px; }
+    .auth-kembali { min-height: 44px; }
+    .akun-demo > div { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+}
+
+/* Ponsel: setinggi layar (svh = tanpa terpotong bilah browser), tautan pindah halaman menempel di bawah */
+@media (max-width: 520px) {
+    .halaman-auth { display: block; min-height: 0; padding: 0; background: #fff; }
+    .auth-kartu, .auth-kartu.daftar { max-width: none; min-height: 100svh; border-radius: 0; box-shadow: none; }
+    .auth-sambutan { padding: 58px 24px 14px; border-radius: 0 0 20px 20px; }
+    .sambutan-teks { gap: 0; }
+    .sambutan-teks h1 { font-size: 19px; line-height: 26px; }
+    .sambutan-teks strong { font-size: 12px; }
+    .auth-kembali { top: 10px; left: 24px; min-height: 40px; }
+    .auth-isian { gap: 10px; padding: 14px 24px 48px; }
+    .auth-logo { display: none; } /* nama aplikasi sudah ada di bagian biru */
+    .auth-isian h2 { font-size: 22px; }
+    .auth-form { gap: 10px; }
+    .masukan { height: 44px; }
+    .auth-tombol { height: 44px; margin-top: 0; }
+    .lihat { min-height: 40px; }
+    .akun-demo p { margin-bottom: 6px; font-size: 11px; }
+    .akun-demo button { padding: 8px 10px; }
+    .akun-demo > div { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .pindah { margin-top: auto; padding-top: 16px; text-align: center; }
+}

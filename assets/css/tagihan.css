@@ -1,0 +1,906 @@
+/* Halaman Tagihan Terpadu: PKB, Bukti Bayar, Riwayat. Aturan menulis sama dengan style.css */
+
+/* =====================================================
+   1. KERANGKA HALAMAN
+   ===================================================== */
+
+.halaman {
+    padding: 110px 0 72px;
+}
+
+.remah {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    color: #8a909c;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.remah a:hover {
+    color: var(--biru-tua);
+}
+
+.halaman h1 {
+    margin-top: 28px;
+    font-size: 34px;
+    font-weight: 600;
+}
+
+.sub {
+    max-width: 640px;
+    margin-top: 6px;
+    color: #222;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.banner-simulasi {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 32px;
+    padding: 14px 20px;
+    border: 1px solid #e8c766;
+    border-radius: 6px;
+    background: #fff3cd;
+    color: #5c3a00;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.banner-simulasi .ikon {
+    width: 22px;
+    height: 22px;
+}
+
+/* =====================================================
+   2. LANGKAH (1 SAMPAI 4)
+   ===================================================== */
+
+.langkah {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 28px;
+    padding: 22px 48px 22px 24px;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(16, 24, 40, .18);
+    list-style: none;
+}
+
+.langkah li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.langkah span {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #6bb8ff;
+    color: #fff;
+    font-size: 12px;
+}
+
+.langkah .ikon {
+    width: 16px;
+    height: 16px;
+    color: #000;
+    stroke-width: 3;
+}
+
+.langkah li.aktif span {
+    background: var(--biru);
+}
+
+/* =====================================================
+   3. KARTU UTAMA DAN PANEL SAMPING
+   ===================================================== */
+
+.isi-dua {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.kartu-utama {
+    flex: 1;
+    min-width: 0;
+    padding: 32px 32px 32px 32px;
+    border-right: 1px solid #e3e6ec;
+}
+
+.panel {
+    position: sticky;
+    top: 96px;
+    align-self: flex-start;
+    flex: 0 0 360px;
+    padding: 24px;
+    border: 1px solid #dbe7f3;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 12px 32px rgba(10, 105, 166, .1);
+    animation: naik .5s both;
+}
+
+.panel .baris-rp {
+    align-items: center;
+    border-bottom: 1px dashed #dbe7f3;
+}
+
+.panel .baris-rp.total {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border: 0;
+    border-radius: 10px;
+    background: #eaf4ff;
+}
+
+.panel .baris-rp.total strong {
+    color: var(--biru-tua);
+}
+
+.baris-rp strong {
+    white-space: nowrap;
+}
+
+.baris-rp small {
+    display: block;
+    color: #707a8a;
+    font-size: 12px;
+}
+
+.panel .butir {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 0;
+    border-bottom: 1px dashed #dbe7f3;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.panel .butir span {
+    color: #707a8a;
+    font-size: 12px;
+}
+
+.panel .butir strong {
+    font-weight: 600;
+}
+
+/* butir terakhir disorot seperti baris Total */
+.panel .butir:nth-last-child(2) {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border: 0;
+    border-radius: 10px;
+    background: #eaf4ff;
+}
+
+.panel .butir:nth-last-child(2) strong {
+    color: var(--biru-tua);
+}
+
+.panel li {
+    padding-bottom: 12px;
+    border-bottom: 1px dashed #dbe7f3;
+}
+
+.panel li:last-child {
+    border-bottom: 0;
+}
+
+.panel h2 {
+    margin-bottom: 16px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.panel ul {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-left: 18px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.panel li::marker {
+    color: var(--biru);
+}
+
+.kecil {
+    margin-top: 14px;
+    color: #707a8a;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.tebal {
+    margin-top: 4px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.judul-kartu {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.judul-kartu > .ikon {
+    box-sizing: content-box;
+    width: 26px;
+    height: 26px;
+    padding: 15px;
+    border-radius: 8px;
+    background: #e3f1ff;
+    color: var(--biru);
+}
+
+.judul-kartu small {
+    display: block;
+    color: var(--biru);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.judul-kartu h2 {
+    font-size: 24px;
+    font-weight: 500;
+}
+
+.petunjuk {
+    margin: 24px 0 28px;
+    color: #707a8a;
+    font-size: 14px;
+}
+
+/* =====================================================
+   4. FORMULIR, TOMBOL, DAN PESAN
+   ===================================================== */
+
+.isian {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.isian label {
+    display: flex;
+    flex: 1 1 40%;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 16px;
+}
+
+.isian input {
+    height: 44px;
+    padding: 0 16px;
+    border: 1px solid #d5dae2;
+    border-radius: 6px;
+    font: inherit;
+    font-size: 16px;
+    text-transform: uppercase;
+}
+
+.isian input::placeholder {
+    color: #b3b9c4;
+}
+
+.isian input:focus {
+    border-color: var(--biru);
+    outline: 2px solid #cfe6ff;
+}
+
+.isian input[readonly],
+.isian input[type="date"] {
+    text-transform: none;
+}
+
+.isian input[readonly] {
+    background: #f6f7f9;
+    color: #707a8a;
+}
+
+.aksi-bawah {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid #dfe3ea;
+}
+
+.aksi-tengah {
+    justify-content: center;
+    gap: 16px;
+}
+
+/* Bilah filter dan urutan tabel tagihan */
+.filter-tagihan {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 14px;
+}
+
+.filter-tagihan label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #4a5568;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.filter-tagihan select {
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid #dfe3ea;
+    border-radius: 6px;
+    background: #fff;
+    color: #253244;
+    font: inherit;
+    font-size: 13px;
+}
+
+.filter-tagihan .keterangan {
+    margin-left: auto;
+}
+
+/* Navigasi tabel tagihan (5 baris per halaman) */
+.halaman-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+    margin-top: 18px;
+}
+
+.halaman-nav .keterangan {
+    color: #707a8a;
+    font-size: 13px;
+}
+
+/* Tombol tetap tampil di batas halaman, tapi tidak bisa diklik */
+.halaman-nav .dinonaktifkan {
+    opacity: .45;
+    pointer-events: none;
+    cursor: not-allowed;
+}
+
+/* Jangan sampai tabel tertutup navbar tetap saat URL memakai #tagihan-tabel */
+#tagihan-tabel {
+    scroll-margin-top: 110px;
+}
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    height: 42px;
+    padding: 0 24px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: var(--biru);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: filter .2s;
+}
+
+.btn:hover {
+    filter: brightness(1.08);
+}
+
+.btn.abu {
+    border-color: #d5dae2;
+    background: #eef1f5;
+    color: #333;
+}
+
+.galat {
+    margin-top: 20px;
+    padding: 12px 16px;
+    border-radius: 6px;
+    background: #fde8e8;
+    color: #8a1c1c;
+    font-size: 14px;
+}
+
+.info {
+    margin-top: 20px;
+    padding: 12px 16px;
+    border-radius: 6px;
+    background: #eaf4ff;
+    font-size: 14px;
+}
+
+/* =====================================================
+   5. DATA DAN RINCIAN
+   ===================================================== */
+
+.data {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 32px;
+}
+
+.data dt {
+    color: #707a8a;
+    font-size: 12px;
+}
+
+.data dd {
+    margin-top: 4px;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.rincian {
+    margin-top: 12px;
+}
+
+.baris-rp {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 0;
+    font-size: 14px;
+}
+
+.baris-rp span {
+    color: #444;
+}
+
+.baris-rp.total {
+    margin-top: 4px;
+    border-top: 1px solid #dfe3ea;
+    font-size: 18px;
+}
+
+.baris-rp.total span {
+    color: #000;
+    font-weight: 600;
+}
+
+
+.anggota {
+    margin-top: 12px;
+    border-top: 1px solid #dfe3ea;
+    list-style: none;
+}
+
+.anggota li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid #dfe3ea;
+    font-size: 14px;
+}
+
+.anggota strong {
+    font-weight: 500;
+}
+
+.anggota small {
+    color: #707a8a;
+    font-size: 14px;
+}
+
+.bagian {
+    margin-top: 32px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.catatan {
+    margin-top: 12px;
+    color: #707a8a;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.kotak-abu {
+    margin-top: 20px;
+    padding: 14px 16px;
+    border-radius: 6px;
+    background: #f1f4f6;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* =====================================================
+   6. METODE PEMBAYARAN
+   ===================================================== */
+
+.metode {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.opsi {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid #d5dae2;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.opsi:has(input:checked) {
+    border-color: var(--biru);
+    background: #eaf4ff;
+    outline: 1px solid var(--biru);
+}
+
+
+.opsi:has(input:disabled) {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+
+.opsi strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.opsi small {
+    display: block;
+    margin-top: 4px;
+    color: #707a8a;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.paham {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+/* =====================================================
+   7. HASIL PEMBAYARAN (LANGKAH 4)
+   ===================================================== */
+
+.sukses {
+    text-align: center;
+}
+
+.sukses > .ikon {
+    box-sizing: content-box;
+    width: 30px;
+    height: 30px;
+    padding: 17px;
+    border-radius: 50%;
+    background: #dcf5e6;
+    color: #111;
+}
+
+.sukses h2 {
+    margin-top: 16px;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.status-baris {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin-top: 12px;
+    color: #707a8a;
+    font-size: 12px;
+}
+
+.status-baris .lencana {
+    display: block;
+    width: 110px;
+    margin-top: 4px;
+    text-align: center;
+}
+
+.kotak-bukti {
+    margin-top: 24px;
+    padding: 20px;
+    border: 1px solid #d5dae2;
+    border-radius: 6px;
+    text-align: left;
+}
+
+.langkah-lanjut {
+    margin-top: 28px;
+    text-align: left;
+}
+
+.langkah-lanjut ol {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+    padding-left: 18px;
+    font-size: 14px;
+}
+
+.langkah-lanjut li::marker {
+    color: var(--biru);
+    font-weight: 700;
+}
+
+/* =====================================================
+   8. LENCANA STATUS, RINGKASAN, TABEL RIWAYAT
+   ===================================================== */
+
+.lencana {
+    display: inline-block;
+    padding: 3px 18px;
+    border-radius: 4px;
+    background: #e6e9ee;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.lencana.berhasil {
+    background: #dcf5e6;
+    color: #176b3a;
+}
+
+.lencana.pending {
+    background: #fff3cd;
+    color: #6b4a00;
+}
+
+.lencana.gagal {
+    background: #fcd9d9;
+    color: #9b1c1c;
+}
+
+.ringkas {
+    display: flex;
+    gap: 16px;
+    margin-top: 40px;
+}
+
+.ringkas > div {
+    flex: 1;
+    padding: 18px 18px 16px;
+    border-radius: 6px;
+    background: #dff0ff;
+}
+
+.ringkas small {
+    display: block;
+    font-size: 13px;
+}
+
+.ringkas strong {
+    display: block;
+    margin: 8px 0 4px;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.ringkas em {
+    color: #707a8a;
+    font-size: 12px;
+    font-style: normal;
+}
+
+.filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+}
+
+.filter a {
+    padding: 9px 18px;
+    border: 1px solid #333;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.filter a.aktif {
+    background: #e2e4e8;
+}
+
+.tabel-bungkus {
+    margin-top: 24px;
+    overflow-x: auto;
+}
+
+table.tabel {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.tabel th {
+    padding: 16px;
+    background: #f1f4f6;
+    font-weight: 500;
+    text-align: left;
+}
+
+.tabel td {
+    padding: 16px;
+    border-bottom: 1px solid #e3e6ec;
+    vertical-align: middle;
+}
+
+.tabel td small {
+    display: block;
+    margin-top: 4px;
+    color: #707a8a;
+    font-size: 12px;
+}
+
+.tabel a.tautan {
+    color: var(--biru);
+    font-weight: 600;
+}
+
+.kosong {
+    padding: 40px 16px;
+    color: #707a8a;
+    text-align: center;
+}
+
+/* =====================================================
+   9. PILIHAN MODUL (TAGIHAN TERPADU)
+   ===================================================== */
+
+.modul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 32px;
+}
+
+.modul a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+    border: 1px solid #d5dae2;
+    border-radius: 8px;
+    transition: border-color .2s, background .2s;
+}
+
+.modul a:hover {
+    border-color: var(--biru);
+    background: #f4f9ff;
+}
+
+.modul .ikon {
+    box-sizing: content-box;
+    width: 24px;
+    height: 24px;
+    padding: 10px;
+    border-radius: 8px;
+    background: #e3f1ff;
+    color: var(--biru);
+}
+
+.modul strong {
+    display: block;
+    font-size: 15px;
+}
+
+.modul small {
+    color: #707a8a;
+    font-size: 12px;
+}
+
+/* =====================================================
+   10. TOMBOL KELUAR (NAVBAR)
+   ===================================================== */
+
+.keluar-form {
+    display: flex;
+    align-items: center;
+}
+
+.keluar {
+    height: 36px;
+    padding: 0 14px;
+    border: 1px solid #c5ccd8;
+    border-radius: 18px;
+    background: transparent;
+    color: var(--gelap);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.keluar:hover {
+    background: #f1f5fb;
+}
+
+/* =====================================================
+   11. LAYAR SEMPIT DAN CETAK
+   ===================================================== */
+
+@media (max-width: 900px) {
+    .isi-dua {
+        flex-direction: column;
+    }
+
+    .kartu-utama {
+        width: 100%;
+        padding: 0;
+        border-right: 0;
+    }
+
+    .panel {
+        flex: none;
+        width: 100%;
+    }
+
+    .langkah {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .ringkas,
+    .modul {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+    }
+
+    .metode,
+    .data {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Unduh PDF memakai cetak browser: sembunyikan hiasan, tampilkan kartu bukti saja */
+@media print {
+    .navbar,
+    .simulasi,
+    .footer,
+    .remah,
+    .panel,
+    .no-cetak {
+        display: none !important;
+    }
+
+    .halaman {
+        padding-top: 0;
+    }
+
+    .kartu-utama {
+        border-right: 0;
+    }
+
+    /* Bukti bayar: satu halaman A4 dengan margin 10 mm, sama dengan PDF unduhan */
+    .halaman-bukti {
+        page: bukti;
+        padding-bottom: 0;
+    }
+
+    @page bukti {
+        size: A4;
+        margin: 10mm;
+    }
+}
