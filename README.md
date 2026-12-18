@@ -123,27 +123,13 @@ SORA/
 
 5. **Konfigurasi koneksi database**
    - Salin `config/koneksi.example.php` menjadi `config/koneksi.php`.
-   - Sesuaikan nilai host, port, nama database, user, dan password dengan environment lokal Anda.
-
-   ```php
-   const DB_HOST_BAWAAN = '127.0.0.1';
-   const DB_PORT_BAWAAN = '3306';
-   const DB_NAMA_BAWAAN = 'db_sora';
-   const DB_USER_BAWAAN = 'root';
-   const DB_PASS_BAWAAN = '';
-   ```
-
-   > Anda juga bisa menggunakan environment variable: `SORA_DB_HOST`, `SORA_DB_PORT`, `SORA_DB_NAMA`, `SORA_DB_USER`, `SORA_DB_PASS`.
+   - Isi kredensial database lokal Anda pada file tersebut (file `config/koneksi.php` di-ignore oleh git, jadi tidak akan ikut ter-push).
+   - Bisa juga menggunakan environment variable: `SORA_DB_HOST`, `SORA_DB_PORT`, `SORA_DB_NAMA`, `SORA_DB_USER`, `SORA_DB_PASS`.
 
 6. **(Opsional) Konfigurasi Midtrans Sandbox**
-   - Jika ingin mencoba fitur pembayaran, buat file `config/midtrans.local.php` (file ini di-ignore oleh git) berisi kredensial Sandbox Anda:
-   ```php
-   <?php
-   if (!defined('MIDTRANS_SERVER_KEY')) { define('MIDTRANS_SERVER_KEY', 'SB-Mid-server-xxxx'); }
-   if (!defined('MIDTRANS_CLIENT_KEY')) { define('MIDTRANS_CLIENT_KEY', 'SB-Mid-client-xxxx'); }
-   if (!defined('MIDTRANS_SIGNATURE_KEY')) { define('MIDTRANS_SIGNATURE_KEY', 'SB-Mid-server-xxxx'); }
-   ```
+   - Jika ingin mencoba fitur pembayaran, buat file lokal `config/midtrans.local.php` (sudah di-ignore oleh git) dan isi dengan kredensial Sandbox Midtrans Anda.
    - Alternatif: set environment variable `SORA_MIDTRANS_SERVER_KEY`, `SORA_MIDTRANS_CLIENT_KEY`, `SORA_MIDTRANS_SIGNATURE_KEY`.
+   - Jangan pernah menuliskan server key / signature key asli ke file yang ikut di-commit.
 
 7. **Buka aplikasi**
    - Akses: `http://localhost/SORA/`
